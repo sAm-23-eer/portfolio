@@ -31,3 +31,11 @@ select{font:14px monospace;padding:8px;background:#211f1d;border:1px solid #4642
 #grid i:hover{outline:1px solid var(--accent)}
 small{font:11px monospace;color:var(--dim);min-width:0}
 output{text-align:right}
+
+.links{flex-wrap:wrap;gap:12px 22px}
+.resume{max-width:760px;padding:40px 0}
+.resume p{max-width:none}
+.resume h1{font-size:64px}
+.resume h2{margin:30px 0 10px;color:var(--accent)}
+.resume h3{font-size:18px;margin-bottom:0}
+@media print{.resume,.resume *{background:white;color:black;line-height:1.25;font-size:11pt}.resume h1{font-size:24pt;margin:0}.resume{padding:0;width:100%}.resume h2{margin-top:14px}.resume nav{display:none}}
