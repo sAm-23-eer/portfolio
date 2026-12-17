@@ -39,3 +39,14 @@ output{text-align:right}
 .resume h2{margin:30px 0 10px;color:var(--accent)}
 .resume h3{font-size:18px;margin-bottom:0}
 @media print{.resume,.resume *{background:white;color:black;line-height:1.25;font-size:11pt}.resume h1{font-size:24pt;margin:0}.resume{padding:0;width:100%}.resume h2{margin-top:14px}.resume nav{display:none}}
+
+#music{display:flex;align-items:center;gap:18px;padding:24px 0;border-top:1px solid var(--line);font-size:15px}
+#music b,#music small{display:block}
+#music small{letter-spacing:.08em;text-transform:uppercase}
+#music b{font:24px Georgia,serif;margin:5px 0;overflow-wrap:anywhere}
+#music:after{content:"↗";margin-left:auto}
+#music img{width:74px;height:74px;position:relative}
+#music .disc{flex:none;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle,#131210 3%,transparent 4%),conic-gradient(#ffa66e,#c76c44,#ffa66e) center/30% 30% no-repeat,repeating-radial-gradient(#151412 0 2px,#363331 3px);border:1px solid #49443e}
+#music img:not([hidden])+.disc{margin-left:-56px;z-index:-1}
+@media(prefers-reduced-motion:no-preference){#music.playing .disc{animation:spin 4s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
