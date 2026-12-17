@@ -14,19 +14,19 @@ function calendar(raw){
 async function leetcode(){
  try{
  const result=await get('https://leetcode.com/graphql/',{
-  method:'POST',headers:{'Content-Type':'application/json',Referer:'https://leetcode.com/u/sAm_1223/'},
-  body:JSON.stringify({query:'{ matchedUser(username:"sAm_1223"){ userCalendar { submissionCalendar } } }'})
+  method:'POST',headers:{'Content-Type':'application/json',Referer:'https://leetcode.com/u/sA_mer/'},
+  body:JSON.stringify({query:'{ matchedUser(username:"sA_mer"){ userCalendar { submissionCalendar } } }'})
  })
  return calendar(result.data.matchedUser.userCalendar.submissionCalendar)
  }catch{
   try{
    const rolling=await get('https://leetcode.com/graphql/',{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({query:'{ matchedUser(username:"sAm_1223"){ submissionCalendar } }'})
+    body:JSON.stringify({query:'{ matchedUser(username:"sA_mer"){ submissionCalendar } }'})
    })
    return calendar(rolling.data.matchedUser.submissionCalendar)
   }catch{}
-  const backup=await get('https://alfa-leetcode-api.onrender.com/sAm_1223/calendar')
+  const backup=await get('https://alfa-leetcode-api.onrender.com/sA_mer/calendar')
   return calendar(backup.submissionCalendar ?? backup.userCalendar?.submissionCalendar ?? backup.data?.matchedUser?.userCalendar?.submissionCalendar)
  }
 }
