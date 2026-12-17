@@ -3,8 +3,8 @@ const output=document.querySelector('output'),profile=document.querySelector('#p
 let version=0
 async function refresh(){
  const current=++version,source=select.value,lc=source==='leetcode'
- profile.href=lc?'https://leetcode.com/u/sAm_1223/':'https://github.com/sAm-23-eer'
- profile.textContent=(lc?'sAm_1223':'sAm-23-eer')+' ↗'
+ profile.href=lc?'https://leetcode.com/u/sA_mer/':'https://github.com/sAm-23-eer'
+ profile.textContent=(lc?'sA_mer':'sAm-23-eer')+' ↗'
  output.textContent='Loading…'
  grid.replaceChildren()
  try{
