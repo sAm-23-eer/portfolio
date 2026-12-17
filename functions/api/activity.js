@@ -3,13 +3,25 @@ async function get(url,options={}){
  if(!response.ok) throw Error('Provider unavailable')
  return response.json()
 }
+function calendar(raw){
+ const days=typeof raw==='string'?JSON.parse(raw):raw
+ if(!days || typeof days!=='object'||Array.isArray(days))throw Error()
+ return Object.fromEntries(Object.entries(days).map(([stamp,n])=>{
+  if(!/^\d+$/.test(stamp)||!Number.isSafeInteger(n)||n<0)throw Error()
+  return [new Date(Number(stamp)*1000).toISOString().slice(0,10),n]
+ }))
+}
 async function leetcode(){
+ try{
  const result=await get('https://leetcode.com/graphql/',{
   method:'POST',headers:{'Content-Type':'application/json',Referer:'https://leetcode.com/u/sAm_1223/'},
   body:JSON.stringify({query:'{ matchedUser(username:"sAm_1223"){ userCalendar { submissionCalendar } } }'})
  })
- const days=JSON.parse(result.data.matchedUser.userCalendar.submissionCalendar)
- return Object.fromEntries(Object.entries(days).map(([stamp,n])=>[new Date(Number(stamp)*1000).toISOString().slice(0,10),n]))
+ return calendar(result.data.matchedUser.userCalendar.submissionCalendar)
+ }catch{
+  const backup=await get('https://alfa-leetcode-api.onrender.com/sAm_1223/calendar')
+  return calendar(backup.submissionCalendar ?? backup.userCalendar?.submissionCalendar ?? backup.data?.matchedUser?.userCalendar?.submissionCalendar)
+ }
 }
 async function github(){
  const data=await get('https://github-contributions-api.jogruber.de/v4/sAm-23-eer?y=last')
