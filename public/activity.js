@@ -8,12 +8,22 @@ async function refresh(){
  output.textContent='Loading…'
  grid.replaceChildren()
  try{
-  const res=await fetch('/api/activity?source='+source)
-  if(!res.ok)throw Error()
-  const data=await res.json()
+  let data,asOf
+  try{
+   const res=await fetch('/api/activity?source='+source,{signal:AbortSignal.timeout(6000)})
+   if(!res.ok)throw Error()
+   data=await res.json()
+  }catch(error){
+   if(!lc)throw error
+   const saved=await fetch('/leetcode-calendar.json')
+   if(!saved.ok)throw error
+   const snapshot=await saved.json()
+   data=snapshot.days
+   asOf=snapshot.asOf
+  }
   if(current!==version)return
   let sum=0,lastMonth=-1
-  const today=Date.now(),start=new Date(today-364*86400000).getUTCDay()
+  const today=asOf?Date.parse(asOf):Date.now(),start=new Date(today-364*86400000).getUTCDay()
   for(let i=0;i<365;i++){
    const date=new Date(today-(364-i)*86400000),key=date.toISOString().slice(0,10)
    const count=Number(data[key]||0),col=1+Math.floor((start+i)/7)
@@ -31,7 +41,7 @@ async function refresh(){
    cell.title=key+' · '+count+(lc?' submissions':' contributions')
    grid.append(cell)
   }
-  output.textContent=sum.toLocaleString()+(lc?' submissions':' contributions')
+  output.textContent=sum.toLocaleString()+(lc?' submissions':' contributions')+(asOf?' · as of '+asOf:'')
   grid.parentElement.scrollLeft=grid.scrollWidth
  }catch{
   if(current===version)output.textContent='Activity unavailable · see profile below'
