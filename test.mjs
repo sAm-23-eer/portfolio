@@ -22,3 +22,10 @@ await nodes.select.onchange()
 assert.match(nodes['#profile'].href,/sAm-23-eer/)
 assert.equal(nodes.output.textContent,'0 contributions')
 console.log('Calendar checks passed')
+
+global.fetch=async url=>url.startsWith('https://leetcode.com/')?
+ new Response(null,{status:502}):Response.json({submissionCalendar:'{"86400":7}'})
+assert.deepEqual(await (await request('leetcode')).json(),{'1970-01-02':7})
+global.fetch=async()=>Response.json({submissionCalendar:{error:'unavailable'}})
+assert.equal((await request('leetcode')).status,502)
+console.log('Backup checks passed')
