@@ -19,6 +19,13 @@ async function leetcode(){
  })
  return calendar(result.data.matchedUser.userCalendar.submissionCalendar)
  }catch{
+  try{
+   const rolling=await get('https://leetcode.com/graphql/',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({query:'{ matchedUser(username:"sAm_1223"){ submissionCalendar } }'})
+   })
+   return calendar(rolling.data.matchedUser.submissionCalendar)
+  }catch{}
   const backup=await get('https://alfa-leetcode-api.onrender.com/sAm_1223/calendar')
   return calendar(backup.submissionCalendar ?? backup.userCalendar?.submissionCalendar ?? backup.data?.matchedUser?.userCalendar?.submissionCalendar)
  }
