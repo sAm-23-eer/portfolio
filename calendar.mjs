@@ -1,5 +1,5 @@
 import {writeFile} from 'node:fs/promises'
-const username='sAm_1223'
+const username='sA_mer'
 async function load(year){
  const fields=year?'userCalendar(year:'+year+'){ submissionCalendar }':'submissionCalendar'
  const query='query userCalendar($username: String!){ matchedUser(username:$username){ '+fields+' } }'
