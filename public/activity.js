@@ -8,7 +8,7 @@ async function refresh(){
  output.textContent='Loading…'
  grid.replaceChildren()
  try{
-  let data,asOf
+  let data,asOf,missing=[]
   try{
    const res=await fetch('/api/activity?source='+source,{signal:AbortSignal.timeout(6000)})
    if(!res.ok)throw Error()
@@ -20,6 +20,7 @@ async function refresh(){
    const snapshot=await saved.json()
    data=snapshot.days
    asOf=snapshot.asOf
+   missing=snapshot.missingYears||[]
   }
   if(current!==version)return
   let sum=0,lastMonth=-1
@@ -39,9 +40,13 @@ async function refresh(){
    cell.style.gridArea=(date.getUTCDay()+2)+' / '+col
    cell.style.background=['#302e2b','#595550','#88847d','#bbb6ac','#f1ebdf'][count>9?4:count>5?3:count>2?2:count?1:0]
    cell.title=key+' · '+count+(lc?' submissions':' contributions')
+   if(missing.includes(date.getUTCFullYear())){
+    cell.title=key+' · data unavailable'
+    cell.style.background='repeating-linear-gradient(45deg,#242321 0 2px,#686560 2px 3px)'
+   }
    grid.append(cell)
   }
-  output.textContent=sum.toLocaleString()+(lc?' submissions':' contributions')+(asOf?' · as of '+asOf:'')
+  output.textContent=(missing.length?'Partial · '+missing.join(', ')+' unavailable · ':'')+sum.toLocaleString()+(lc?' submissions':' contributions')+(asOf?' · as of '+asOf:'')
   grid.parentElement.scrollLeft=grid.scrollWidth
  }catch{
   if(current===version)output.textContent='Activity unavailable · see profile below'
