@@ -16,7 +16,7 @@ global.fetch=async()=>Response.json({})
 await import('./public/activity.js')
 await new Promise(resolve=>setImmediate(resolve))
 assert.equal(nodes['#grid'].cells.length,365)
-assert.match(nodes['#profile'].href,/sAm_1223/)
+assert.match(nodes['#profile'].href,/sA_mer/)
 nodes.select.value='github'
 await nodes.select.onchange()
 assert.match(nodes['#profile'].href,/sAm-23-eer/)
