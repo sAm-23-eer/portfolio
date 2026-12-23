@@ -2,8 +2,8 @@
 const salt='sameerbharti.pages.dev:$(openssl rand -hex 16)'
 export async function ownerToken(input){
  const password=input.trim()
- if(/[\r\n]/.test(password)||[...password].length<15||password.length>256)
-  throw Error('Use one line with 15–256 characters.')
+ if(/[\r\n]/.test(password)||[...password].length<8||[...password].length>256)
+  throw Error('Use one line with 8–256 characters.')
  // Existing randomly generated keys remain usable until the owner changes them.
  if(/^[a-f0-9]{64}$/.test(password))return password
  const bytes=new TextEncoder()
