@@ -21,7 +21,7 @@ export async function onRequest({request,env}){
  const db=env.DB
  const url=new URL(request.url),owner=url.searchParams.get('owner')==='1'
  if(!db)return problem('The journal database is not connected yet.',503)
- if(owner && !await authorized(request,env.OWNER_KEY))return problem('Check the owner key.',401)
+ if(owner && !await authorized(request,env.OWNER_KEY))return problem('Check your owner password.',401)
  if(!owner && request.method!=='GET')return problem('Owner access required.',401)
  try{
   await db.prepare(schema).run()

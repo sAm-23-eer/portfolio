@@ -1,3 +1,4 @@
+import {ownerToken} from './owner.js'
 const $=id=>document.getElementById(id)
 const login=$('login'),access=$('access'),notice=$('notice'),tools=$('tools'),list=$('entries')
 let key='',page='',part='',epoch=0,timer
@@ -60,9 +61,16 @@ access.onclick=()=>{
  login.hidden=!login.hidden
  if(!login.hidden)$('key').focus()
 }
-login.onsubmit=e=>{
+login.onsubmit=async e=>{
  e.preventDefault()
- key=$('key').value.trim()
+ const current=++epoch
+ const password=$('key').value
+ login.reset()
+ try{
+  const token=await ownerToken(password)
+  if(current!==epoch)return
+  key=token
+ }catch(error){if(current===epoch)report(error);return}
  touch()
  openJournal(page,part)
 }

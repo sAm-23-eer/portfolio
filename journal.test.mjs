@@ -32,3 +32,14 @@ assert.equal((await call(true,draft,'DELETE')).status,409)
 assert.equal((await call(true,{...draft,revision:2},'DELETE')).status,200)
 assert.equal((await read(false)).length,2)
 console.log('Journal privacy, publishing and revision checks passed')
+
+import {ownerToken} from './public/owner.js'
+const pass='sample only — example ! 2026'
+env.OWNER_KEY=await ownerToken(pass+'\r\n')
+assert.match(env.OWNER_KEY,/^[0-9a-f]{64}$/)
+assert.equal((await call(true,undefined,'GET',await ownerToken(pass))).status,200)
+assert.equal((await call(true,undefined,'GET',await ownerToken(pass+'x'))).status,401)
+await assert.rejects(ownerToken('short'))
+await assert.rejects(ownerToken(pass+'\nsecond line'))
+assert.equal(await ownerToken('a'.repeat(64)),'a'.repeat(64))
+console.log('Custom password and legacy login checks passed')

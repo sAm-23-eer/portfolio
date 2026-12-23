@@ -1,3 +1,4 @@
+import {ownerToken} from './public/owner.js'
 import {randomBytes} from 'node:crypto'
 import {spawnSync,execFileSync} from 'node:child_process'
 import {existsSync,readFileSync,writeFileSync} from 'node:fs'
@@ -20,6 +21,14 @@ function lookup(){
 try{
  execFileSync('git',['check-ignore',owner])
  if(existsSync('wrangler.toml')||existsSync('wrangler.jsonc'))throw Error('Existing Wrangler configuration found. Add DB manually.')
+ if(process.argv.includes('--password')){
+  if(!existsSync(owner))throw Error('Missing .owner-key.txt. Run setup first.')
+  if(!existsSync('wrangler.json'))throw Error('Run setup first to connect the database.')
+  const token=await ownerToken(readFileSync(owner,'utf8'))
+  run('pages secret put OWNER_KEY --project-name '+project,token+'\n')
+  console.log('Owner credential updated. Deploying next.')
+  process.exit(0)
+ }
  let id=lookup()
  if(!id){
   run('d1 create '+name+' --location apac')
@@ -35,7 +44,7 @@ try{
    throw Error('An owner key already exists. Restore .owner-key.txt from your password manager.')
   writeFileSync(owner,randomBytes(32).toString('hex'),{flag:'wx',mode:0o600})
  }
- const key=readFileSync(owner,'utf8').trim()
+ const key=await ownerToken(readFileSync(owner,'utf8'))
  if(!/^[a-f0-9]{64}$/.test(key))throw Error('Invalid local owner key.')
  run('pages secret put OWNER_KEY --project-name '+project,key+'\n')
  console.log('Journal ready. Keep .owner-key.txt private. Deploy with npm run deploy.')

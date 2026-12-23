@@ -28,3 +28,7 @@ Setup finds or creates the sameerbharti-journal database, generates a local wran
 Use `npm test` for calendar and journal checks. Run `npx wrangler pages dev public` for local development after setup. Local D1 is separate. For local editing add OWNER_KEY to the ignored .dev.vars using a distinct random development key. Do not bulk-upload this file. Never put secrets in public. Pages serves index.html for section routes, so do not add a top-level 404.html.
 
 The optional `node calendar.mjs` refreshes the dated LeetCode fallback. `node spotify.mjs` renews local Spotify authorization. Changes to code require another deployment. Posts, tasks and photos do not.
+
+## Change the owner password
+
+After initial setup, replace the contents of .owner-key.txt with one unique passphrase of 15–256 characters. Save as UTF-8. Leading and trailing whitespace is ignored. Keep this plaintext file private. Run `npm run password` from the repository root. It updates OWNER_KEY with a derived credential via stdin and deploys the current working copy. It does not change Spotify secrets or database records. Existing generated keys still work until changed. Test on the main production address. Previous deployment URLs may retain old credentials, so retire old deployments if a credential was exposed.
