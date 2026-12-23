@@ -1,1 +1,9 @@
-{"private":true,"type":"module"}
+{
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "setup": "node setup.mjs",
+  "test": "node test.mjs && node journal.test.mjs",
+  "deploy": "npx --yes wrangler@4 pages deploy public --project-name sameerbharti --branch main"
+ }
+}
