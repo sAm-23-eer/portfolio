@@ -47,11 +47,15 @@ document.addEventListener('pointerdown',touch)
 window.addEventListener('pagehide',()=>{key='';leaveJournal()})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function api(method='GET',data){
- const headers={'Content-Type':'application/json'}
+ const headers={'Content-Type':'application/json',Accept:'application/json'}
  if(key)headers.Authorization='Bearer '+key
  const res=await fetch('/api/journal'+(key?'?owner=1':''),{
   method,headers,body:JSON.stringify(data),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)
  })
+ if(!res.headers.get('content-type')?.includes('application/json')){
+  const hint=res.status===200?'Open the deployed site or run Wrangler instead of Live Server.':'Check Cloudflare Functions.'
+  throw Error('Journal API returned HTTP '+res.status+' without JSON. '+hint)
+ }
  const result=await res.json()
  if(!res.ok)throw Error(result.error||'Could not save. Please try again.')
  return result
