@@ -1,3 +1,4 @@
+import {projects,clearProject,renderProject} from './projects.js'
 import {openJournal, leaveJournal} from './journal.js'
 
 const titles={home:'Sameer Bharti',projects:'Projects',activity:'Activity',now:'Now',blogs:'Blogs',dashboard:'Dashboard',pictures:'Pictures'}
@@ -9,15 +10,22 @@ function show(){
  const parts=location.pathname.split('/').filter(Boolean)
  if(parts[0]==='todo'){history.replaceState(null,'','/dashboard/tasks');parts.splice(0,2,'dashboard','tasks')}
  const page=Object.hasOwn(titles,parts[0])?parts[0]:'home'
+ const project=page==='projects'&&Object.hasOwn(projects,parts[1])?projects[parts[1]]:null
+ clearProject()
+ const title=project?.name||titles[page]
  const home=page==='home'
  leaveJournal()
- document.title=home?'Sameer Bharti — Backend developer':titles[page]+' — Sameer Bharti'
+ document.title=home?'Sameer Bharti — Backend developer':title+' — Sameer Bharti'
  document.body.classList.toggle('home',home)
  for(const block of main.querySelectorAll('[data-page]')){
-  block.hidden=!block.dataset.page.split(' ').includes(page)
+  block.hidden=!block.dataset.page.split(' ').includes(project?'case':page)
  }
  heading.hidden=home
- heading.querySelector('h1').textContent=titles[page]+'.'
+ heading.querySelector('h1').textContent=title+'.'
+ const back=heading.querySelector('a')
+ back.href=project?'/projects':'/'
+ back.textContent=project?'← projects':'← home'
+ if(project)renderProject(project)
  for(const a of document.querySelectorAll('nav a')){
   if(a.pathname===(home?'/':'/'+page))a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
@@ -25,7 +33,7 @@ function show(){
  if(['blogs','pictures','dashboard'].includes(page))openJournal(page,parts[1])
  if(home){
   const latest=document.querySelector('#latest')
-  latest.href='/projects'
+  latest.href='/projects/goqueue'
   latest.textContent='GoQueue ↗'
   document.querySelector('#latest-label').textContent='Currently building'
   fetch('/api/journal').then(r=>r.json()).then(data=>{
@@ -48,7 +56,7 @@ function show(){
 document.addEventListener('click',event=>{
  const a=event.target.closest('a')
  if(!a||a.origin!==location.origin||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||a.target||a.hasAttribute('download'))return
- if(!/^\/(projects|activity|now|blogs(\/[\w-]+)?|pictures|todo|dashboard(\/[a-z]+)?)?\/?$/.test(a.pathname))return
+ if(!/^\/(projects(\/[a-z-]+)?|activity|now|blogs(\/[\w-]+)?|pictures|todo|dashboard(\/[a-z]+)?)?\/?$/.test(a.pathname))return
  event.preventDefault()
  history.pushState(null,'',a.href)
  show()
