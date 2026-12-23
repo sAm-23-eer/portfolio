@@ -1,0 +1,34 @@
+import {DatabaseSync} from 'node:sqlite'
+import assert from 'node:assert/strict'
+import {onRequest} from './functions/api/journal.js'
+const db=new DatabaseSync(':memory:')
+const env={OWNER_KEY:crypto.randomUUID(),DB:{prepare(sql){
+ const stmt=db.prepare(sql)
+ let values=[]
+ return {bind(...args){values=args;return this},run:()=>({meta:stmt.run(...values)}),
+ first:()=>stmt.get(...values),all:()=>({results:stmt.all(...values)})}
+}}}
+const origin='https://example.com'
+async function call(owner=false,data,method=data?'POST':'GET',key=env.OWNER_KEY,path=''){
+ const headers={Origin:origin,'Content-Type':'application/json'}
+ if(owner)headers.Authorization='Bearer '+key
+ const request=new Request(origin+'/api/journal?owner='+Number(owner)+path,{headers,method,body:JSON.stringify(data)})
+ return onRequest({request,env})
+}
+assert.equal((await call(true,undefined,'GET','bad')).status,401)
+assert.equal((await call(false,{})).status,401)
+for(const [kind,visible,title,body] of [['post',false,'draft','private text'],['todo',true,'task',''],['post',true,'article','public'],['photo',true,'pic','/9j/AA==']]){
+ assert.equal((await call(true,{kind,title,body,visible})).status,201)
+}
+const read=async owner=>(await call(owner)).json()
+const all=await read(true)
+assert.equal(all.length,4)
+assert.deepEqual((await read(false)).map(x=>x.title).sort(),['article','pic'])
+const draft=all.find(x=>x.title==='draft')
+assert.equal((await call(false,undefined,'GET','', '&id='+draft.id)).status,404)
+assert.equal((await call(true,{...draft,visible:true})).status,200)
+assert.equal((await read(false)).length,3)
+assert.equal((await call(true,draft,'DELETE')).status,409)
+assert.equal((await call(true,{...draft,revision:2},'DELETE')).status,200)
+assert.equal((await read(false)).length,2)
+console.log('Journal privacy, publishing and revision checks passed')
