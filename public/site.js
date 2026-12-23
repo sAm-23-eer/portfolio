@@ -1,12 +1,13 @@
 import {openJournal, leaveJournal} from './journal.js'
 
-const titles={home:'Sameer Bharti',projects:'Projects',activity:'Activity',now:'Now',blogs:'Blogs',todo:'To-do',pictures:'Pictures'}
+const titles={home:'Sameer Bharti',projects:'Projects',activity:'Activity',now:'Now',blogs:'Blogs',dashboard:'Dashboard',pictures:'Pictures'}
 const main=document.querySelector('main')
 const heading=document.querySelector('.pagehead')
 let sequence=0
 function show(){
  const id=++sequence
  const parts=location.pathname.split('/').filter(Boolean)
+ if(parts[0]==='todo'){history.replaceState(null,'','/dashboard/tasks');parts.splice(0,2,'dashboard','tasks')}
  const page=Object.hasOwn(titles,parts[0])?parts[0]:'home'
  const home=page==='home'
  leaveJournal()
@@ -21,7 +22,7 @@ function show(){
   if(a.pathname===(home?'/':'/'+page))a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
- if(['blogs','pictures','todo'].includes(page))openJournal(page,parts[1])
+ if(['blogs','pictures','dashboard'].includes(page))openJournal(page,parts[1])
  if(home){
   const latest=document.querySelector('#latest')
   latest.href='/projects'
@@ -47,7 +48,7 @@ function show(){
 document.addEventListener('click',event=>{
  const a=event.target.closest('a')
  if(!a||a.origin!==location.origin||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||a.target||a.hasAttribute('download'))return
- if(!/^\/(projects|activity|now|blogs(\/[\w-]+)?|pictures|todo)?\/?$/.test(a.pathname))return
+ if(!/^\/(projects|activity|now|blogs(\/[\w-]+)?|pictures|todo|dashboard(\/[a-z]+)?)?\/?$/.test(a.pathname))return
  event.preventDefault()
  history.pushState(null,'',a.href)
  show()

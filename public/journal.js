@@ -1,3 +1,4 @@
+import {dashboard} from './dashboard.js'
 import {ownerToken} from './owner.js'
 const $=id=>document.getElementById(id)
 const login=$('login'),access=$('access'),notice=$('notice'),tools=$('tools'),list=$('entries')
@@ -46,12 +47,18 @@ document.addEventListener('keydown',touch)
 document.addEventListener('pointerdown',touch)
 window.addEventListener('pagehide',()=>{key='';leaveJournal()})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+let endpoint='/api/journal'
 async function api(method='GET',data){
  const headers={'Content-Type':'application/json',Accept:'application/json'}
  if(key)headers.Authorization='Bearer '+key
- const res=await fetch('/api/journal'+(key?'?owner=1':''),{
+ const send=()=>fetch(endpoint+(key?'?owner=1':''),{
   method,headers,body:JSON.stringify(data),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)
  })
+ let res=await send()
+ if(method==='GET'&&[200,404].includes(res.status)&&!res.headers.get('content-type')?.includes('application/json')){
+  endpoint='/api/entries'
+  res=await send()
+ }
  if(!res.headers.get('content-type')?.includes('application/json')){
   const hint=res.status===200?'Open the deployed site or run Wrangler instead of Live Server.':'Check Cloudflare Functions.'
   throw Error('Journal API returned HTTP '+res.status+' without JSON. '+hint)
@@ -154,7 +161,7 @@ async function jpeg(file){
 }
 function photo(item){
  const fig=el('figure'),img=el('img'),view=$('viewer')
- img.src=item.id?'/api/journal?id='+encodeURIComponent(item.id):'/cat.webp'
+ img.src=item.id?endpoint+'?id='+encodeURIComponent(item.id):'/cat.webp'
  img.alt=item.title
  img.loading='lazy'
  const open=button('',()=>{
@@ -170,19 +177,6 @@ function photo(item){
  list.append(fig)
 }
 $('viewer').querySelector('button').onclick=()=>$('viewer').close()
-function task(item){
- const row=el('div',undefined,'task'),box=el('input'),label=el('label')
- box.type='checkbox'
- box.checked=!!item.done
- box.onchange=()=>{
-  const done=box.checked
-  box.checked=!done
-  save({...item,done})
- }
- label.append(box,document.createTextNode(item.title))
- row.append(label,remove(item))
- list.append(row)
-}
 function post(item,full){
  const article=el('article')
  article.append(el('small',item.created.slice(0,10)+' · '+Math.ceil(item.body.split(/\s+/).length/220)+' min read'))
@@ -203,7 +197,7 @@ export async function openJournal(next,sub){
  page=next
  part=sub
  const current=epoch
- const privateView=page==='todo'||part==='private'
+ const privateView=page==='dashboard'||part==='private'
  $('tabs').hidden=page!=='blogs'
  for(const a of $('tabs').children)a.classList.toggle('active',a.pathname===(privateView?'/blogs/private':'/blogs'))
  access.textContent=key?'Lock':'Owner login'
@@ -225,10 +219,8 @@ export async function openJournal(next,sub){
    const photos=data.filter(x=>x.kind==='photo')
    if(!photos.length)photo({title:'The night shift · A portfolio illustration'})
    photos.forEach(photo)
-  }else if(page==='todo'){
-   editor('todo')
-   data.filter(x=>x.kind==='todo').sort((a,b)=>a.done-b.done).forEach(task)
-   if(!list.childElementCount)notice.textContent='No tasks yet.'
+  }else if(page==='dashboard'){
+   dashboard({data,part,tools,list,save,remove,el,link,button})
   }else{
    const full=!!part&&!privateView
    if(key&&!full)tools.append(button(privateView?'Write a private post':'Write a public post',()=>editor('post')))
