@@ -147,36 +147,6 @@ dialog p{color:#ddd}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:690px){.hero h1{font-size:clamp(56px,16.4vw,98px)}}
 
-/* Private dashboard */
-.desk-tabs,.desk-title{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
-.desk-tabs{border-block:1px solid var(--line);padding:20px 0;margin-bottom:32px;color:var(--muted);font:14px/2 var(--mono)}
-.desk-tabs [aria-current=page],.late,.desk-item button:hover{color:var(--accent)}
-#tools>div>button{margin:24px 0 0;color:var(--accent);font:14px var(--mono)}
-.desk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px}
-.desk-form label{color:var(--muted);font:14px var(--mono)}
-.desk-form :is(select,input,textarea){display:block;width:100%;margin:8px 0 0;color:var(--ink);font:16px/1.6 "DM Sans",sans-serif}
-.wide{grid-column:1/-1}
-.desk-item{max-width:850px;border-top:1px solid var(--line);padding:20px 0}
-.desk-title{font-size:21px;flex-wrap:nowrap;gap:12px}
-.desk-title input{width:20px;height:20px;flex:none;accent-color:var(--accent);cursor:pointer}
-.desk-title a:after{color:var(--accent)}
-.completed{text-decoration:line-through;color:var(--sub)}
-.desk-item small{display:block;margin:6px 0}
-.desk-item button{font:13px var(--mono);padding:10px 20px 10px 0;color:var(--muted)}
-.habit-strip{display:flex;gap:6px;margin:12px 0}
-.habit-strip span{padding:8px;border:1px solid var(--line);font:12px var(--mono)}
-.habit-strip .filled{background:var(--accent);color:var(--bg)}
-@media(max-width:600px){.desk-form{grid-template-columns:1fr}.desk-tabs{gap:8px 16px}.desk-title{font-size:18px}}
-
-#lcStats{display:flex;gap:30px;justify-content:space-between;margin:30px 0 12px}
-#solved,#streak{display:flex;gap:clamp(16px,3vw,44px);color:var(--muted);font:13px var(--mono)}
-#lcStats strong,#lcStats small{display:block}
-#lcStats strong{color:var(--ink);font-size:34px}
-#lcStats small{letter-spacing:.04em;font-size:10px;margin-top:6px}
-#solved>:first-child strong{color:var(--accent)}
-#dayInfo{position:fixed;background:var(--ink);color:var(--bg);z-index:20;padding:7px 10px;font:12px var(--mono);pointer-events:none;border-radius:3px}
-@media(max-width:970px){#lcStats{flex-direction:column;gap:18px}#solved,#streak{display:grid;grid-template-columns:1.5fr 1fr 1fr .75fr;gap:8px}#lcStats small{font-size:9px}#lcStats strong{font-size:28px}}
-
 #case{max-width:830px}
 #case p{max-width:680px;font-size:18px}
 #case .lead{font:clamp(26px,3.2vw,38px)/1.25 var(--serif);color:var(--ink);max-width:760px}
@@ -212,7 +182,7 @@ dialog p{color:#ddd}
 @media(max-width:690px){
  .wrap{width:calc(100% - 36px)}
  .menu{gap:10px;justify-content:space-between}
- .menu a,#theme,.logo,.links a,.bar a,.desk-tabs a,article button,figure button,#access{min-height:44px;display:inline-flex;align-items:center}
+ .menu a,#theme,.logo,.links a,.bar a,article button,figure button,#access{min-height:44px;display:inline-flex;align-items:center}
  .intro p{font-size:16px}
  .links{gap:0 14px;margin-top:10px}
  #theme{min-width:44px;justify-content:center}
@@ -228,5 +198,5 @@ dialog p{color:#ddd}
 @media(max-width:390px){
  .menu{gap:5px;font-size:12px}
  .cat{width:37%}
- #solved,#streak{grid-template-columns:1.5fr 1fr 1fr .8fr}
+ 
 }

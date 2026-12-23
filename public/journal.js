@@ -1,4 +1,3 @@
-import {dashboard} from './dashboard.js'
 import {ownerToken} from './owner.js'
 const $=id=>document.getElementById(id)
 const login=$('login'),access=$('access'),notice=$('notice'),tools=$('tools'),list=$('entries')
@@ -177,6 +176,19 @@ function photo(item){
  list.append(fig)
 }
 $('viewer').querySelector('button').onclick=()=>$('viewer').close()
+function task(item){
+ const row=el('div',undefined,'task'),box=el('input'),label=el('label')
+ box.type='checkbox'
+ box.checked=!!item.done
+ box.onchange=()=>{
+  const done=box.checked
+  box.checked=!done
+  save({...item,done})
+ }
+ label.append(box,document.createTextNode(item.title))
+ row.append(label,remove(item))
+ list.append(row)
+}
 function post(item,full){
  const article=el('article')
  article.append(el('small',item.created.slice(0,10)+' · '+Math.ceil(item.body.split(/\s+/).length/220)+' min read'))
@@ -197,7 +209,7 @@ export async function openJournal(next,sub){
  page=next
  part=sub
  const current=epoch
- const privateView=page==='dashboard'||part==='private'
+ const privateView=page==='todo'||part==='private'
  $('tabs').hidden=page!=='blogs'
  for(const a of $('tabs').children)a.classList.toggle('active',a.pathname===(privateView?'/blogs/private':'/blogs'))
  access.textContent=key?'Lock':'Owner login'
@@ -219,8 +231,10 @@ export async function openJournal(next,sub){
    const photos=data.filter(x=>x.kind==='photo')
    if(!photos.length)photo({title:'The night shift · A portfolio illustration'})
    photos.forEach(photo)
-  }else if(page==='dashboard'){
-   dashboard({data,part,tools,list,save,remove,el,link,button})
+  }else if(page==='todo'){
+   editor('todo')
+   data.filter(x=>x.kind==='todo').sort((a,b)=>a.done-b.done).forEach(task)
+   if(!list.childElementCount)notice.textContent='No tasks yet.'
   }else{
    const full=!!part&&!privateView
    if(key&&!full)tools.append(button(privateView?'Write a private post':'Write a public post',()=>editor('post')))

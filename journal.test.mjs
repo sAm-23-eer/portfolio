@@ -47,17 +47,3 @@ console.log('Custom password and legacy login checks passed')
 for(const n of [7,257])await assert.rejects(ownerToken('a'.repeat(n)))
 for(const n of [8,256])assert.match(await ownerToken('🌿'.repeat(n)),/^[a-f0-9]{64}$/)
 console.log('Password boundaries passed')
-
-
-for(const kind of ['diary','application','problem','bookmark','habit','note','todo']){
- const data={kind,title:'private '+kind,body:'{"memo":"owner only"}',visible:true}
- assert.equal((await call(true,data)).status,201)
- const item=(await read(true)).find(x=>x.title===data.title)
- assert.equal(item.visible,0)
- assert.equal(item.body,data.body)
- assert.equal((await call(true,{...item,kind:'post',visible:true})).status,409)
- assert.equal((await call(false,undefined,'GET','', '&id='+item.id)).status,404)
- assert.equal((await call(true,{...item,title:'updated',visible:true})).status,200)
- assert.equal((await read(false)).length,2)
-}
-console.log('All dashboard kinds remain private')

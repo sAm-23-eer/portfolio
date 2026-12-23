@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import {dashboard} from './public/dashboard.js'
 import {projects,renderProject,clearProject} from './public/projects.js'
 import {readFileSync} from 'node:fs'
 function el(tag,textContent='',className=''){
@@ -25,32 +24,7 @@ for(const [slug,p] of Object.entries(projects)){
  }
  clearProject()
 }
-const button=(name,onclick)=>Object.assign(el('button',name),{onclick})
-const link=(name,href)=>Object.assign(el('a',name),{href})
-for(const [part,kind] of Object.entries({tasks:'todo',journal:'diary',internships:'application',dsa:'problem',bookmarks:'bookmark',habits:'habit',notes:'note'})){
- let saved
- const list=el('div'),tools=el('div')
- const data=[{kind,id:'a',created:'2026-12-24',title:'Test',body:kind==='todo'?'':'{"url":"javascript:alert(1)"}'}]
- dashboard({data,part,tools,list,el,link,button,save:r=>{saved=r},remove:()=>button('Delete')})
- assert.equal(list.children.length,1)
- assert(!flatten(list).some(x=>x.href?.startsWith('javascript:')))
- assert(flatten(tools).some(x=>x.href==='/blogs/private'))
- const box=flatten(list).find(e=>e.type==='checkbox')
- if(box){
-  box.checked=true
-  await box.onchange()
-  if(kind==='todo')assert(saved.done)
-  else assert.equal(JSON.parse(saved.body).days.length,1)
- }
- flatten(tools).find(x=>x.tag==='button').onclick()
- const form=flatten(tools).find(x=>x.tag==='form')
- for(const n of flatten(form)){
-  if(n.tag==='input')n.value=n.type==='date'?'2026-12-24':n.type==='url'?'https://example.org':'Sample'
-  if(n.tag==='textarea')n.value='Notes'
- }
- await form.onsubmit({preventDefault(){}})
- assert.equal(saved.kind,kind)
- assert.equal(saved.title,'Sample')
- assert(!saved.visible)
-}
-console.log('Six project views, queue simulation and seven dashboard editors passed')
+assert(!html.includes('/dashboard'))
+assert(!html.includes('lcStats'))
+assert(html.includes('/todo'))
+console.log('Six project views, queue simulation and restored navigation passed')
