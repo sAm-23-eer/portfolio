@@ -43,3 +43,7 @@ await assert.rejects(ownerToken('short'))
 await assert.rejects(ownerToken(pass+'\nsecond line'))
 assert.equal(await ownerToken('a'.repeat(64)),'a'.repeat(64))
 console.log('Custom password and legacy login checks passed')
+
+for(const n of [7,257])await assert.rejects(ownerToken('a'.repeat(n)))
+for(const n of [8,256])assert.match(await ownerToken('🌿'.repeat(n)),/^[a-f0-9]{64}$/)
+console.log('Password boundaries passed')
