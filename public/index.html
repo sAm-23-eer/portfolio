@@ -1,44 +1,97 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sameer Bharti — Backend developer</title>
-<meta name="description" content="Sameer Bharti’s projects in Go, developer tools and competitive programming.">
-<link rel="stylesheet" href="style.css">
-<body id="top">
-<nav><a class="logo" href="#top">sam<span>_</span></a><a href="#projects">projects</a><a href="#activity">activity</a><a href="#now">now</a></nav>
-<main>
-<header>
-<canvas width="800" height="800" aria-hidden="true"></canvas><script src="orbit.js"></script>
-<div class="meta">Kolkata, India · 21 · M · Pessimist</div>
-<h1>Sameer<br><em>Bharti</em><span>.</span></h1>
-<p>I build backend services in Go and solve problems in C++. I’m especially curious about what happens to a job after the server says “accepted”.</p>
-<div class="links"><a href="https://github.com/sAm-23-eer">GitHub ↗</a><a href="https://leetcode.com/u/sA_mer/">LeetCode ↗</a>
-<a href="https://www.linkedin.com/in/sameer-bharti-b11a23340/">LinkedIn ↗</a>
-<a href="mailto:sameer04bharti@gmail.com">Email ↗</a>
-<a href="/resume.html">Résumé ↗</a></div>
-</header>
-<a id="music" href="https://open.spotify.com/user/31nyvvg2dvhu5fthscainsreev64">
-<img hidden alt=""><span class="disc" aria-hidden="true"></span>
-<div><small>Spotify</small><b>My listening profile</b><span></span></div></a>
-<script src="music.js"></script>
-<section id="projects"><h2><span>01</span> / Selected projects</h2>
+<meta name="description" content="Sameer Bharti, a computer science student in Kolkata. Go projects, notes, photographs and coding activity.">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<nav aria-label="Main">
+ <div class="wrap">
+ <a href="/" class="logo" aria-label="Sameer Bharti home">sam<span>_</span></a>
+ <div class="menu">
+ <a href="/projects">projects</a><a href="/blogs">blogs</a><a href="/activity">activity</a><a href="/now">now</a>
+ <a href="/pictures" aria-label="Pictures" title="Pictures"><svg viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4q1 0 1 1V19H2V7.5q0-1 1-1Z"/><circle cx="12" cy="12.5" r="4"/></svg></a>
+ <a href="/todo" aria-label="Private to-do list" title="Private to-do list"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>todo</a>
+ </div>
+ <button id="theme" aria-label="Switch color theme" title="Switch color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+ </div>
+</nav>
+<main class="wrap" tabindex="-1">
+ <header data-page="home" class="hero">
+ <div class="intro">
+ <div class="meta">Kolkata, India &nbsp;·&nbsp; 21 &nbsp;·&nbsp; M &nbsp;·&nbsp; Pessimist</div>
+ <h1>Sameer<br>Bharti<span>.</span></h1>
+ <p>I’m a computer science student in Kolkata. I write backend tools in Go and compete in C++. This is where I keep my projects, notes and photos.</p>
+ <div class="links"><a href="https://github.com/sAm-23-eer">GitHub ↗</a><a href="https://leetcode.com/u/sA_mer/">LeetCode ↗</a>
+ <a href="https://www.linkedin.com/in/sameer-bharti-b11a23340/">LinkedIn ↗</a>
+ <a href="https://pin.it/3cUjVOHn4">Pinterest ↗</a><a href="/resume.html">Résumé ↗</a></div>
+ </div>
+ <aside>
+ <a href="/pictures" class="cat"><img src="/cat.webp" width="920" height="613" alt="A sleepy tuxedo cat under three stars. Open pictures."></a>
+ <a id="music" href="https://open.spotify.com/user/31nyvvg2dvhu5fthscainsreev64">
+ <img hidden alt=""><span class="disc" aria-hidden="true"></span>
+ <div><small>Spotify</small><b>My listening profile</b><span></span></div></a>
+ <div class="latest"><small id="latest-label">Currently building</small><a id="latest" href="/projects">GoQueue ↗</a></div>
+ </aside>
+ </header>
+ <div class="pagehead" hidden><a href="/">← home</a><h1></h1></div>
+ <section data-page="home projects" id="projects">
+ <div class="bar homeonly"><h2><span>01</span> / Selected projects</h2><a href="/projects">all projects →</a></div>
 <a class="row" href="https://github.com/sAm-23-eer/GoQueue"><strong>GoQueue</strong>Queue jobs over HTTP and process them through a buffered Go channel.</a>
 <a class="row" href="https://github.com/sAm-23-eer/kenvy"><strong>kenvy</strong>Manage environment variables across development, staging and production.</a>
 <a class="row" href="https://github.com/sAm-23-eer/fyrer"><strong>fyrer</strong>Launch multiple development servers from one YAML file.</a>
-<details><summary>Three more projects</summary>
 <a class="row" href="https://github.com/sAm-23-eer/batua"><strong>Batua</strong>Track spending and plan a personal budget.</a>
 <a class="row" href="https://github.com/sAm-23-eer/JeeLore"><strong>JeeLore</strong>Practice JEE and NEET questions and get help with doubts.</a>
 <a class="row" href="https://github.com/sAm-23-eer/Retro-Snake"><strong>Retro Snake</strong>Play Snake with retro graphics and sound in C++ and raylib.</a>
-</details></section>
-<section id="activity"><h2><span>02</span> / Activity</h2>
-<div class="bar"><select aria-label="Activity platform"><option value="leetcode">LeetCode</option><option value="github">GitHub</option></select><output>Loading…</output></div>
-<div class="scroll"><div id="grid"></div></div>
-<div class="bar"><a id="profile" href="https://leetcode.com/u/sA_mer/">sA_mer ↗</a><small>Last 365 days</small></div>
-<script src="activity.js"></script></section>
-<section id="now"><h2><span>03</span> / Now</h2><p>I’m working on GoQueue and learning how distributed systems handle failures. I’m also looking for a backend internship.</p></section>
-<section id="background"><h2><span>04</span> / Education &amp; experience</h2>
-<strong>Techno Main Salt Lake</strong><p>B.Tech in Computer Science and Business System · Class of 2028</p>
-<strong>Institution’s Innovation Council</strong><p>Tech Wing Member · March 2025 – Present</p>
-<p>I write programming questions for college contests and help organize and host hackathons.</p></section>
+ </section>
+ <section data-page="home activity" id="activity">
+ <div class="bar homeonly"><h2><span>02</span> / Activity</h2><a href="/activity">full calendar →</a></div>
+ <div class="bar"><select aria-label="Activity platform"><option value="leetcode">LeetCode</option><option value="github">GitHub</option></select><output>Loading…</output></div>
+ <div class="scroll"><div id="grid"></div></div>
+ <div class="bar"><a id="profile" href="https://leetcode.com/u/sA_mer/">sA_mer ↗</a><small>Last 365 days</small></div>
+ </section>
+ <section data-page="now" hidden class="prose">
+ <h2>On my desk</h2>
+ <p>I’m working on <a href="https://github.com/sAm-23-eer/GoQueue">GoQueue</a> and learning how distributed systems recover from failures. I’m looking for a backend internship.</p>
+ <h2>College</h2><strong>Techno Main Salt Lake</strong>
+ <p>B.Tech in Computer Science and Business System · Class of 2028</p>
+ <strong>Institution’s Innovation Council</strong>
+ <p>Tech Wing Member · March 2025 – Present</p>
+ <p>I write programming questions for college contests and help organize and host hackathons.</p>
+ </section>
+ <section data-page="blogs pictures todo" id="journal" hidden>
+ <div class="bar">
+ <div id="tabs"><a href="/blogs">Public</a><a href="/blogs/private">Private</a></div>
+ <button id="access">Owner login</button>
+ </div>
+ <p role="status" id="notice"></p>
+ <form id="login" hidden>
+ <label for="key">Owner key</label>
+ <input id="key" autocomplete="current-password" type="password" required maxlength="256">
+ <button>Unlock</button>
+ </form>
+ <div id="tools"></div>
+ <div id="entries"></div>
+ </section>
 </main>
-<footer>© Sameer Bharti<a href="#top">back to top ↑</a></footer>
+<footer><div class="wrap">
+ <div class="columns">
+ <div><strong>Sameer Bharti</strong><p>Computer science student in Kolkata.<br>Go, C++ and the occasional photograph.</p></div>
+ <div><h2>Elsewhere</h2>
+ <a href="https://github.com/sAm-23-eer">GitHub</a>
+ <a href="https://leetcode.com/u/sA_mer/">LeetCode</a>
+ <a href="https://www.linkedin.com/in/sameer-bharti-b11a23340/">LinkedIn</a>
+ <a href="https://pin.it/3cUjVOHn4">Pinterest</a></div>
+ <div><h2>Site</h2>
+ <a href="/blogs">Blogs</a><a href="/projects">Projects</a><a href="/pictures">Pictures</a><a href="/activity">Activity</a><a href="/now">Now</a><a href="/todo">Private to-do</a></div>
+ </div>
+ <div class="bar"><small>© 2026 Sameer Bharti</small><small>Cloudflare Pages · Instrument Serif &amp; DM Sans</small></div>
+</div></footer>
+<dialog id="viewer"><button aria-label="Close picture">×</button><img alt=""><p></p></dialog>
+<script src="/music.js"></script><script src="/activity.js"></script><script type="module" src="/site.js"></script>
 </body></html>

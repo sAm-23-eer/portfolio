@@ -6,3 +6,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   try{localStorage.setItem('theme',light?'light':'dark')}catch{}
  }
 })
+document.addEventListener('DOMContentLoaded',()=>{
+ const print=document.getElementById('print')
+ if(print)print.onclick=()=>window.print()
+})
