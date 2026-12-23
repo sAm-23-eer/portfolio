@@ -54,14 +54,15 @@ export async function onRequest({request,env}){
   }
   const title=typeof input.title==='string'?input.title.trim():''
   const body=typeof input.body==='string'?input.body.trim():''
-  if(!['post','todo','photo'].includes(kind)||!title||title.length>180)
+  if(!['post','todo','photo','diary','application','problem','bookmark','habit','note'].includes(kind)||!title||title.length>180)
    return problem('Use a title of 1–180 characters.',400)
   if(kind==='post'&&(!body||body.length>50000))return problem('Write 1–50,000 characters.',400)
   if(kind==='photo'&&(id||!body.startsWith('/9j/')||body.length>1400000||!/^[A-Za-z0-9+/]+=*$/.test(body)))
    return problem('Use a smaller JPEG.',400)
   const visible=Number(kind==='photo'||(kind==='post'&&input.visible===true))
   const done=Number(kind==='todo'&&input.done===true)
-  const values=[title,kind==='todo'?'':body,visible,done]
+  if(kind!=='photo'&&body.length>50000)return problem('Entry too long.',400)
+  const values=[title,body,visible,done]
   if(id){
    if(!Number.isInteger(revision))return problem('Missing revision.',400)
    const r=await db.prepare('UPDATE entries SET title=?,body=?,visible=?,done=?,revision=revision+1 WHERE id=? AND kind=? AND revision=?')
