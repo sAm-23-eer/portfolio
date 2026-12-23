@@ -167,3 +167,12 @@ dialog p{color:#ddd}
 .habit-strip span{padding:8px;border:1px solid var(--line);font:12px var(--mono)}
 .habit-strip .filled{background:var(--accent);color:var(--bg)}
 @media(max-width:600px){.desk-form{grid-template-columns:1fr}.desk-tabs{gap:8px 16px}.desk-title{font-size:18px}}
+
+#lcStats{display:flex;gap:30px;justify-content:space-between;margin:30px 0 12px}
+#solved,#streak{display:flex;gap:clamp(16px,3vw,44px);color:var(--muted);font:13px var(--mono)}
+#lcStats strong,#lcStats small{display:block}
+#lcStats strong{color:var(--ink);font-size:34px}
+#lcStats small{letter-spacing:.04em;font-size:10px;margin-top:6px}
+#solved>:first-child strong{color:var(--accent)}
+#dayInfo{position:fixed;background:var(--ink);color:var(--bg);z-index:20;padding:7px 10px;font:12px var(--mono);pointer-events:none;border-radius:3px}
+@media(max-width:970px){#lcStats{flex-direction:column;gap:18px}#solved,#streak{display:grid;grid-template-columns:1.5fr 1fr 1fr .75fr;gap:8px}#lcStats small{font-size:9px}#lcStats strong{font-size:28px}}
