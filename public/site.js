@@ -4,6 +4,15 @@ import {openJournal, leaveJournal} from './journal.js'
 const titles={home:'Sameer Bharti',projects:'Projects',activity:'Activity',now:'Now',blogs:'Blogs',dashboard:'Dashboard',pictures:'Pictures'}
 const main=document.querySelector('main')
 const heading=document.querySelector('.pagehead')
+const cat=document.querySelector('.cat')
+let petTimer
+cat.onclick=()=>{
+ clearTimeout(petTimer)
+ cat.classList.remove('purring')
+ void cat.offsetWidth
+ cat.classList.add('purring')
+ petTimer=setTimeout(()=>cat.classList.remove('purring'),1400)
+}
 let sequence=0
 function show(){
  const id=++sequence
@@ -49,7 +58,7 @@ function show(){
   scroller.scrollLeft=scroller.scrollWidth
  }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  main.animate([{opacity:0,transform:'translateX(20px)'},{opacity:1,transform:'translateX(0)'}],{duration:260,easing:'ease-out'})
+  main.animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'translateX(0)'}],{duration:330,easing:'cubic-bezier(.2,.7,.2,1)'})
  window.scrollTo(0,0)
  if(id>1)main.focus({preventScroll:true})
 }
