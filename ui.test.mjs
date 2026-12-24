@@ -15,6 +15,13 @@ for(const [slug,p] of Object.entries(projects)){
  renderProject(p)
  const all=flatten(root)
  assert.equal(all.filter(e=>e.tag==='li').length,4)
+ if(slug==='sentinelai'){
+  const [,release,slow]=all.filter(e=>e.tag==='button')
+  release.onclick()
+  assert(all.some(e=>e.textContent.includes('currency schema')))
+  slow.onclick()
+  assert(all.some(e=>e.textContent.includes('Trace the provider')))
+ }
  if(slug==='goqueue'){
   const [add,reset]=all.filter(e=>e.tag==='button')
   for(let i=0;i<4;i++)add.onclick()
@@ -27,4 +34,4 @@ for(const [slug,p] of Object.entries(projects)){
 assert(!html.includes('/dashboard'))
 assert(!html.includes('lcStats'))
 assert(html.includes('/todo'))
-console.log('Six project views, queue simulation and restored navigation passed')
+console.log('Seven project views, queue simulation and restored navigation passed')

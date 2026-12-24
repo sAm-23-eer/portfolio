@@ -1,4 +1,13 @@
 export const projects={
+ sentinelai:{
+  name:'SentinelAI',stack:'Go · Python · Prometheus · LangGraph · Docker',
+  intro:'A local incident response lab. Break a payment API, follow the investigation and check the evidence behind a proposed fix.',
+  problem:'A database timeout and a bad release can both push payment errors above 10%. The alert tells you customers are affected, but the next check depends on what failed.',
+  flow:['Go payments','Prometheus','LangGraph','Incident report'],
+  decision:'Prometheus waits for a sustained failure. A Python worker records each alert once and runs a graph that selects read-only checks. With an API key, a model chooses the next tool. Offline, explicit rules choose it. Both paths keep the raw evidence.',
+  challenge:'A full pool explains why requests are waiting. It cannot tell us whether a connection leaked or a query is slow. The report recommends checks and leaves remediation to an engineer.',
+  next:'Compare model and rule-based diagnoses on repeated trials. Add distributed traces to distinguish time spent waiting for a connection from time spent running a query.'
+ },
  goqueue:{
   name:'GoQueue',stack:'Go · net/http · goroutines',
   intro:'An HTTP job queue that lets a client submit work and check its status while three workers process jobs in the background.',
@@ -80,6 +89,25 @@ export function renderProject(p){
  flow.className='flow'
  p.flow.forEach(step=>add('li',step,flow))
  add('p',p.decision)
+ if(p.name==='SentinelAI'){
+  const demo=add('div','')
+  demo.className='simulation'
+  add('small','Example investigation · illustrative data',demo)
+  const traces=[
+   ['Exhaust pool','503 responses · Database connection timeout','4 of 4 connections busy. Check long transactions and missing Close calls.'],
+   ['Break release','500 responses · Currency encoding failed','Pool available. Compare the currency schema in v1.1 with the previous build.'],
+   ['Delay provider','Requests succeed but take 2.3 seconds','Authorisation exceeds two seconds. Trace the provider call and check its timeout.']
+  ]
+  const buttons=add('div','',demo)
+  const log=add('p','',demo),finding=add('p','',demo)
+  finding.setAttribute('aria-live','polite')
+  for(const [title,event,action] of traces){
+   const b=add('button',title,buttons)
+   b.onclick=()=>{log.textContent=event;finding.textContent=action}
+  }
+  log.textContent=traces[0][1]
+  finding.textContent=traces[0][2]
+ }
  if(p.name==='GoQueue'){
   const demo=add('div','')
   demo.className='simulation'

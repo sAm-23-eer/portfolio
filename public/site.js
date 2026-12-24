@@ -41,8 +41,8 @@ function show(){
  if(['blogs','pictures','todo'].includes(page))openJournal(page,parts[1])
  if(home){
   const latest=document.querySelector('#latest')
-  latest.href='/projects/goqueue'
-  latest.textContent='GoQueue ↗'
+  latest.href='/projects/sentinelai'
+  latest.textContent='SentinelAI ↗'
   document.querySelector('#latest-label').textContent='Currently building'
   fetch('/api/journal').then(r=>r.json()).then(data=>{
    const post=data.find(item=>item.kind==='post')
